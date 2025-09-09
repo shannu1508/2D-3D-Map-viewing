@@ -1,0 +1,422 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+  background: #f5f5f5;
+  color: #333;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.appHeader {
+  background: #2c3e50;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 1000;
+  position: relative;
+}
+
+.appTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.appTitle i {
+  color: #ff6b35;
+  font-size: 1.5rem;
+}
+
+.appTitle h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.unitSelector {
+  background: #34495e;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.mainContainer {
+  display: flex;
+  height: calc(100vh - 60px);
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 320px;
+  background: #ffffff;
+  border-right: 1px solid #ddd;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.mapContainer {
+  flex: 1;
+  position: relative;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+.toolSection {
+  border-bottom: 1px solid #eee;
+}
+
+.toolHeader {
+  background: #ff6b35;
+  color: white;
+  padding: 12px 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.toolHeader:hover {
+  background: #e55a2b;
+}
+
+.toolHeaderIcon {
+  width: 16px;
+}
+
+.chevronIcon {
+  margin-left: auto;
+  transition: transform 0.3s ease;
+}
+
+.chevronIconExpanded {
+  transform: rotate(180deg);
+}
+
+.toolContent {
+  padding: 16px;
+  transition: max-height 0.3s ease;
+  overflow: hidden;
+}
+
+.toolContentExpanded {
+  max-height: 1000px;
+}
+
+.toolContentCollapsed {
+  max-height: 0;
+  padding: 0 16px;
+}
+
+.toolGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.toolBtn {
+  background: #34495e;
+  color: white;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.toolBtn:hover {
+  background: #ff6b35;
+  transform: translateY(-1px);
+}
+
+.toolBtnActive {
+  background: #ff6b35;
+  box-shadow: 0 2px 4px rgba(255,107,53,0.3);
+}
+
+.toolBtn i {
+  font-size: 0.8rem;
+}
+
+.coordinatesDisplay {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  padding: 12px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+.coordinatesLabel {
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 4px;
+}
+
+.measurements {
+  background: #e8f5e8;
+  border: 1px solid #c3e6c3;
+  border-radius: 4px;
+  padding: 12px;
+  margin-top: 12px;
+  display: none;
+}
+
+.measurementsShow {
+  display: block;
+}
+
+.measurementItem {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.measurementItem:last-child {
+  margin-bottom: 0;
+  font-weight: 600;
+  color: #2d5a2d;
+  border-top: 1px solid #c3e6c3;
+  padding-top: 8px;
+}
+
+.measurementLabel {
+  color: #495057;
+}
+
+.measurementValue {
+  color: #2d5a2d;
+  font-weight: 500;
+}
+
+.floatingPanel {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  z-index: 500;
+  min-width: 200px;
+  display: none;
+}
+
+.floatingPanelShow {
+  display: block;
+}
+
+.panelTitle {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inputGroup {
+  margin-bottom: 12px;
+}
+
+.inputGroup label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.inputGroup input, 
+.inputGroup select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  font-size: 0.9rem;
+}
+
+.btnGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.btnPrimary {
+  background: #ff6b35;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+
+.btnPrimary:hover {
+  background: #e55a2b;
+}
+
+.btnSecondary {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+
+.btnSecondary:hover {
+  background: #5a6268;
+}
+
+.zoomControls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.zoomControl {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  transition: background-color 0.2s ease;
+}
+
+.zoomControl:hover {
+  background: #f5f5f5;
+}
+
+.statusBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255,255,255,0.95);
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #666;
+  border-top: 1px solid #ddd;
+  z-index: 500;
+}
+
+.statusItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exportLoading {
+  display: none;
+  text-align: center;
+  padding: 10px;
+}
+
+.exportLoadingShow {
+  display: block;
+}
+
+.spinner {
+  animation: spin 2s infinite linear;
+}
+
+@keyframes spin {
+  0% { 
+    transform: rotate(0deg); 
+  }
+  100% { 
+    transform: rotate(360deg); 
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 280px;
+  }
+  
+  .appTitle h1 {
+    font-size: 1.2rem;
+  }
+
+  .mainContainer {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: 300px;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+}
+
+/* Font Awesome Icons - Add this if you're not including FA separately */
+.fa-spin {
+  animation: spin 2s infinite linear;
+}
+
+/* Utility classes for icons */
+.iconDrone::before { content: "🚁"; }
+.iconDrawPolygon::before { content: "📐"; }
+.iconMapPin::before { content: "📍"; }
+.iconMinus::before { content: "➖"; }
+.iconMousePointer::before { content: "👆"; }
+.iconTrash::before { content: "🗑️"; }
+.iconUndo::before { content: "↶"; }
+.iconRuler::before { content: "📏"; }
+.iconFileExport::before { content: "📤"; }
+.iconFileAlt::before { content: "📄"; }
+.iconCrosshairs::before { content: "🎯"; }
+.iconLayerGroup::before { content: "📚"; }
+.iconMap::before { content: "🗺️"; }
+.iconGlobe::before { content: "🌍"; }
+.iconMapMarkerAlt::before { content: "📍"; }
+.iconSearch::before { content: "🔍"; }
+.iconRulerCombined::before { content: "📐"; }
+.iconChevronDown::before { content: "⌄"; }
+.iconCircle::before { content: "⭕"; }
